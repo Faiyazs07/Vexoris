@@ -1,43 +1,26 @@
-# Vexoris
+# VEXORIS
 
-Vexoris is a browser-based workspace for reviewing robotics telemetry and replaying recorded ROS 2 sessions. The interface combines a Three.js point-cloud view with topic filters, playback controls, anomaly status, camera frames, log upload, and incident-report export.
+Deterministic spatial replay and root-cause forensics for physical AI and robotics.
 
-## Components
+VEXORIS takes synchronized robot telemetry (ROS 2, CAN, LiDAR, and MCAP recordings) and replays it in a WebGL 3D view, so an engineer can step through what the robot sensed, decided, and did around a failure, and turn that into a structured root-cause report.
 
-- **Web workspace** — Next.js, React, TypeScript, and Three.js
-- **Telemetry engine** — Python service in `engine/`
-- **Live updates** — WebSocket stream from the local engine
-- **Log replay** — upload support for MCAP and ROS 2 DB3 files
-- **Reporting** — incident-audit PDF export through the engine API
+> **Status: in progress.** Code is being moved into this repository. See the roadmap for what exists and what is next.
 
-## Run locally
+## Goals
 
-Requirements: Node.js 20+, npm, and a supported Python environment.
+- **Deterministic replay:** the same recording always replays the same way, frame for frame.
+- **Time alignment:** sensor, control, and event streams on one timeline.
+- **3D view:** LiDAR point clouds and robot pose in the browser with WebGL.
+- **Root-cause workflow:** mark events, correlate signals, and export a diagnostic report.
 
-Start the web app:
+## Stack
 
-```bash
-git clone https://github.com/Faiyazs07/Vexoris.git
-cd Vexoris
-npm install
-npm run dev
-```
+ROS 2, CAN, LiDAR, MCAP, WebGL
 
-Review the engine instructions and dependencies in `engine/`, then start it on port `8000`. The web workspace runs at [http://localhost:3000](http://localhost:3000).
+## Roadmap
 
-## Useful commands
-
-```bash
-npm run dev
-npm run lint
-npm run build
-npm start
-```
-
-## Local architecture
-
-The browser connects to `ws://localhost:8000/ws/telemetry` for live playback and uses the engine’s HTTP endpoints for uploads and report export.
-
-## Status
-
-Vexoris is a functional prototype for telemetry investigation workflows. It is designed for local evaluation and should be reviewed and hardened before use with safety-critical systems or sensitive operational logs.
+- [ ] MCAP ingestion and timeline index
+- [ ] WebGL point-cloud and pose replay
+- [ ] Synchronized multi-stream timeline
+- [ ] Event markers and RCA report export
+- [ ] Demo recording and 60-second video
