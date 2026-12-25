@@ -42,3 +42,5 @@ next-env.d.ts
 
 # uploaded telemetry logs
 /log_cache/uploads/
+.venv/
+__pycache__/

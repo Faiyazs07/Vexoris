@@ -1,26 +1,35 @@
 # VEXORIS
 
-Deterministic spatial replay and root-cause forensics for physical AI and robotics.
+VEXORIS is a robotics telemetry replay prototype for investigating what happened around a failure. It gives engineers a browser workspace for inspecting recorded signals together instead of switching between separate logs and viewers.
 
-VEXORIS takes synchronized robot telemetry (ROS 2, CAN, LiDAR, and MCAP recordings) and replays it in a WebGL 3D view, so an engineer can step through what the robot sensed, decided, and did around a failure, and turn that into a structured root-cause report.
+## What it supports
 
-> **Status: in progress.** Code is being moved into this repository. See the roadmap for what exists and what is next.
+- A simulated telemetry stream for exploring the interface without a recording.
+- Local recording uploads, timeline playback, and topic filtering.
+- A Three.js viewport and camera overlay for inspecting streamed telemetry.
+- PDF audit report export from the playback workspace.
 
-## Goals
+The Next.js interface connects to a Python FastAPI engine over HTTP and WebSockets. Recording support depends on the messages and topics the parser recognizes.
 
-- **Deterministic replay:** the same recording always replays the same way, frame for frame.
-- **Time alignment:** sensor, control, and event streams on one timeline.
-- **3D view:** LiDAR point clouds and robot pose in the browser with WebGL.
-- **Root-cause workflow:** mark events, correlate signals, and export a diagnostic report.
+## Run locally
 
-## Stack
+Install Node.js and Python, then start the engine from the repository root:
 
-ROS 2, CAN, LiDAR, MCAP, WebGL
+```sh
+python -m venv .venv
+python -m pip install -r engine/requirements.txt
+python -m uvicorn main:app --app-dir engine --host 127.0.0.1 --port 8000
+```
 
-## Roadmap
+Activate the virtual environment before installing the requirements. In a second terminal, run:
 
-- [ ] MCAP ingestion and timeline index
-- [ ] WebGL point-cloud and pose replay
-- [ ] Synchronized multi-stream timeline
-- [ ] Event markers and RCA report export
-- [ ] Demo recording and 60-second video
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000 to try the simulation, then upload a supported recording to inspect your own data.
+
+## Deployment status
+
+The frontend currently connects to a loopback engine. A hosted version requires a reachable HTTPS/WSS engine and a deployment configuration for its origins. The local prototype accepts uploads without authentication, so keep its engine on loopback while using this setup.
